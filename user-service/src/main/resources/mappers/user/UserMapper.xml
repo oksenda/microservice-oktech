@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.oktech.user_service.mappers.user.UserMapper">
+    <resultMap id="UserResultMap" type="com.oktech.user_service.models.user.UserModel">
+        <id property="id" column="id"/>
+        <result property="email" column="email"/>
+        <result property="password" column="password"/>
+        <result property="fullName" column="full_name"/>
+        <result property="phoneNumber" column="phone_number"/>
+        <result property="role" column="role"/>
+        <result property="isActive" column="is_active"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+    <select id="register"
+            resultMap="UserResultMap">
+        INSERT INTO users (
+            email,
+            password,
+            full_name,
+            phone_number,
+            role,
+            is_active,
+            created_at
+        )
+        VALUES (
+                   #{user.email},
+                   #{user.password},
+                   #{user.fullName},
+                   #{user.phoneNumber},
+                   #{user.role},
+                   #{user.isActive},
+                   #{user.createdAt}
+               )
+            RETURNING *
+    </select>
+    <select id="isExistEmail" resultType="java.lang.Boolean">
+        SELECT EXISTS (
+        SELECT 1
+        FROM users
+        WHERE email = #{email}
+        <if test="userId != null">
+            AND id != #{userId}
+        </if>
+        )
+    </select>
+    <select id="findById" resultMap="UserResultMap">
+        SELECT *
+        FROM users
+        WHERE id = #{id}
+    </select>
+</mapper>

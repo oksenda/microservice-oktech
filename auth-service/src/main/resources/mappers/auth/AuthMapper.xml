@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.oktech.auth_service.mappers.AuthMapper">
+
+    <resultMap id="AuthUserResultMap" type="com.oktech.auth_service.models.AuthUserModel">
+        <id property="id" column="id"/>
+        <result property="email" column="email"/>
+        <result property="password" column="password"/>
+        <result property="fullName" column="full_name"/>
+        <result property="phoneNumber" column="phone_number"/>
+        <result property="role" column="role"/>
+        <result property="isActive" column="is_active"/>
+    </resultMap>
+
+    <select id="findByEmail" resultMap="AuthUserResultMap">
+        SELECT
+            id,
+            email,
+            password,
+            full_name,
+            phone_number,
+            role,
+            is_active
+        FROM users
+        WHERE email = #{email}
+          AND is_active = true
+        LIMIT 1
+    </select>
+
+</mapper>
